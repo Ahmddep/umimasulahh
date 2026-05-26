@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semangat kak Nur Masulah! 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:       #e8a0b4;
+      --rose-deep:  #c97b9a;
+      --rose-pale:  #fce8f0;
+      --lilac:      #c4a8d4;
+      --lilac-deep: #9b7ab8;
+      --gold:       #d4a76a;
+      --gold-light: #f0c98a;
+      --cream:      #fdf6f0;
+      --ink:        #2d1a26;
+      --muted:      #7a5a6a;
+      --bg-dark:    #1a0d16;
+      --bg-mid:     #2a1020;
+      --bg-card:    rgba(255,220,235,0.06);
+      --glow-rose:  rgba(232,160,180,0.3);
+      --glow-lilac: rgba(196,168,212,0.25);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── cursor ── */
+    #cur  { position:fixed;width:10px;height:10px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .3s;mix-blend-mode:difference; }
+    #curl { position:fixed;width:32px;height:32px;border:1.5px solid var(--lilac);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;opacity:.55; }
+
+    /* ── aurora background ── */
+    .aurora {
+      position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    }
+    .aurora-blob {
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:.18;
+      animation:drift var(--d,14s) ease-in-out infinite alternate;
+    }
+    .a1{width:600px;height:600px;background:radial-gradient(circle,#e8a0b4,transparent);top:-100px;left:-100px;--d:13s;}
+    .a2{width:500px;height:500px;background:radial-gradient(circle,#c4a8d4,transparent);top:30%;right:-80px;--d:17s;animation-delay:-5s;}
+    .a3{width:700px;height:400px;background:radial-gradient(circle,#d4a76a,transparent);bottom:0;left:20%;--d:20s;animation-delay:-9s;}
+    .a4{width:350px;height:350px;background:radial-gradient(circle,#e8a0b4,transparent);top:60%;left:10%;--d:11s;animation-delay:-3s;}
+    @keyframes drift {
+      from{transform:translate(0,0) scale(1);}
+      to  {transform:translate(40px,60px) scale(1.15);}
+    }
+
+    /* ── petal particles ── */
+    .petal { position:fixed;pointer-events:none;z-index:1;font-size:1rem;animation:petalFall var(--pd,10s) linear infinite;opacity:0; }
+    @keyframes petalFall {
+      0%   {transform:translateY(-5vh) translateX(0) rotate(0deg);opacity:0;}
+      10%  {opacity:.7;}
+      90%  {opacity:.3;}
+      100% {transform:translateY(105vh) translateX(var(--px,30px)) rotate(360deg);opacity:0;}
+    }
+
+    /* ══════════ HERO ══════════ */
+    #hero {
+      position:relative;z-index:2;
+      min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;text-align:center;
+      padding:2rem;
+    }
+    .hero-flourish {
+      font-size:3.5rem;
+      animation:floatY 4s ease-in-out infinite;
+      filter:drop-shadow(0 0 20px var(--glow-rose));
+      margin-bottom:1rem;
+    }
+    @keyframes floatY { 0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-14px) rotate(3deg);} }
+
+    .bismillah {
+      font-family:'Amiri',serif;
+      font-size:clamp(1.3rem,3.5vw,2.4rem);
+      color:var(--gold-light);
+      letter-spacing:.06em;
+      text-shadow:0 0 20px rgba(212,175,55,.3);
+      animation:fadeUp 1.2s ease both;
+    }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.8rem,8vw,6.5rem);
+      font-weight:600;
+      line-height:1.05;
+      margin-top:.6rem;
+      background:linear-gradient(135deg,#f5d0de,var(--rose),var(--lilac),#f5d0de);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-size:300%;
+      animation:textShimmer 6s linear infinite, fadeUp 1.2s .2s ease both;
+    }
+    @keyframes textShimmer{0%{background-position:0%}100%{background-position:300%}}
+    .hero-sub {
+      margin-top:.8rem;font-size:clamp(.9rem,2vw,1.2rem);
+      color:var(--rose);letter-spacing:.2em;font-weight:300;
+      animation:fadeUp 1.2s .4s ease both;
+    }
+    .hero-role {
+      margin-top:.4rem;
+      font-size:clamp(.75rem,1.5vw,.95rem);
+      color:var(--lilac);letter-spacing:.12em;opacity:.8;
+      animation:fadeUp 1.2s .6s ease both;
+    }
+    .scroll-hint {
+      margin-top:3.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+      color:var(--rose);font-size:.8rem;opacity:.6;
+      animation:fadeUp 1s 1.8s ease both;
+    }
+    .scroll-arrow{animation:bounce 1.6s ease infinite;font-size:1.3rem;}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ══════════ AYAT BANNER ══════════ */
+    .ayat-wrap {
+      position:relative;z-index:2;
+      padding:3.5rem 2rem;text-align:center;
+      background:linear-gradient(135deg,rgba(232,160,180,.08),rgba(196,168,212,.06));
+      border-top:1px solid rgba(232,160,180,.2);
+      border-bottom:1px solid rgba(196,168,212,.2);
+      overflow:hidden;
+    }
+    .ayat-wrap::before {
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(60deg,transparent,transparent 30px,rgba(232,160,180,.02) 30px,rgba(232,160,180,.02) 31px);
+    }
+    .ayat-arabic {
+      font-family:'Amiri',serif;
+      font-size:clamp(1.5rem,3.8vw,2.5rem);
+      color:var(--gold-light);line-height:2.1;
+      text-shadow:0 0 25px rgba(240,201,138,.3);
+    }
+    .ayat-trans { margin-top:1rem;font-size:clamp(.85rem,2vw,1.1rem);color:var(--rose-pale);font-style:italic;opacity:.9; }
+    .ayat-src   { margin-top:.5rem;font-size:.8rem;color:var(--gold);letter-spacing:.12em; }
+
+    /* ══════════ SECTION COMMON ══════════ */
+    .sec { position:relative;z-index:2;padding:5rem 2rem;max-width:1100px;margin:0 auto; }
+    .sec-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.8rem,4vw,3rem);font-weight:600;
+      color:var(--rose);text-align:center;margin-bottom:3rem;
+    }
+    .sec-title::after {
+      content:'';display:block;
+      width:60px;height:2px;
+      background:linear-gradient(90deg,transparent,var(--rose-deep),transparent);
+      margin:.7rem auto 0;border-radius:1px;
+    }
+
+    /* ══════════ CARDS ══════════ */
+    .cards-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem; }
+
+    .card {
+      background:linear-gradient(135deg,rgba(232,160,180,.08),rgba(196,168,212,.05));
+      border:1px solid rgba(232,160,180,.18);
+      border-radius:22px;padding:2rem 1.8rem;
+      position:relative;overflow:hidden;cursor:pointer;
+      opacity:0;transform:translateY(36px);
+      transition:transform .4s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow .4s,border-color .4s;
+    }
+    .card.in { animation:cardIn .65s cubic-bezier(.22,1,.36,1) forwards; }
+    @keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+    .card::before {
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(232,160,180,.14),transparent 60%);
+      opacity:0;transition:opacity .4s;
+    }
+    .card:hover::before{opacity:1;}
+    .card:hover {
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 30px rgba(232,160,180,.12);
+      border-color:rgba(232,160,180,.45);
+    }
+    /* top accent line */
+    .card::after {
+      content:'';position:absolute;top:0;left:12%;right:12%;height:2px;
+      background:linear-gradient(90deg,transparent,var(--rose),var(--lilac),transparent);
+      border-radius:0 0 2px 2px;opacity:0;transition:opacity .4s;
+    }
+    .card:hover::after{opacity:1;}
+
+    .card-icon  { font-size:2.2rem;display:block;margin-bottom:.9rem;transition:transform .3s; }
+    .card:hover .card-icon { transform:scale(1.25) rotate(8deg); }
+    .card-title { font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--rose);margin-bottom:.6rem; }
+    .card-body  { font-size:.93rem;color:rgba(253,246,240,.8);line-height:1.78; }
+    .card-arabic{ margin-top:1rem;font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold-light);direction:rtl;line-height:2; }
+
+    /* ══════════ QUOTE ANIME CAROUSEL ══════════ */
+    .quote-sec { position:relative;z-index:2;padding:5rem 2rem;text-align:center; }
+    .quote-box {
+      max-width:760px;margin:0 auto;
+      background:linear-gradient(135deg,rgba(196,168,212,.1),rgba(232,160,180,.08));
+      border:1px solid rgba(196,168,212,.25);
+      border-radius:28px;padding:3rem 2.5rem;
+      position:relative;overflow:hidden;
+    }
+    .quote-box::before {
+      content:'"';font-family:'Cormorant Garamond',serif;
+      font-size:14rem;color:rgba(232,160,180,.05);
+      position:absolute;top:-2rem;left:.5rem;line-height:1;pointer-events:none;
+    }
+    .quote-text {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:300;font-style:italic;
+      color:var(--cream);line-height:1.75;
+      min-height:90px;display:flex;align-items:center;justify-content:center;
+      transition:opacity .45s,transform .45s;
+    }
+    .quote-text.out{opacity:0;transform:translateY(12px);}
+    .quote-anime { margin-top:1rem;font-size:.85rem;color:var(--rose);letter-spacing:.12em;font-weight:500;transition:opacity .45s; }
+    .quote-series{ font-size:.78rem;color:var(--lilac);opacity:.75; }
+
+    .q-nav { margin-top:2rem;display:flex;gap:.8rem;justify-content:center;align-items:center; }
+    .q-btn {
+      background:rgba(232,160,180,.1);border:1px solid rgba(232,160,180,.25);
+      color:var(--rose);border-radius:50px;padding:.55rem 1.4rem;
+      font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;
+      cursor:pointer;transition:all .3s;
+    }
+    .q-btn:hover { background:rgba(232,160,180,.22);transform:scale(1.06);box-shadow:0 4px 18px rgba(232,160,180,.2); }
+    .q-dots{ display:flex;gap:.45rem; }
+    .q-dot { width:7px;height:7px;border-radius:50%;background:rgba(232,160,180,.25);cursor:pointer;transition:all .3s; }
+    .q-dot.on{ background:var(--rose);transform:scale(1.4); }
+
+    /* ══════════ DOA BELAJAR ══════════ */
+    .doa-sec {
+      position:relative;z-index:2;padding:5rem 2rem;text-align:center;
+      background:radial-gradient(ellipse at center,rgba(196,168,212,.15) 0%,transparent 65%);
+    }
+    .doa-inner { max-width:680px;margin:0 auto; }
+    .doa-title { font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.3rem);color:var(--rose);margin-bottom:2rem; }
+    .doa-card {
+      background:linear-gradient(135deg,rgba(232,160,180,.1),rgba(196,168,212,.08));
+      border:1px solid rgba(232,160,180,.2);border-radius:24px;padding:2.5rem 2rem;
+    }
+    .doa-arabic {
+      font-family:'Amiri',serif;
+      font-size:clamp(1.4rem,3.5vw,2rem);
+      color:var(--gold-light);line-height:2.3;direction:rtl;
+      text-shadow:0 0 18px rgba(240,201,138,.25);
+    }
+    .doa-label{ margin-top:-.3rem;font-size:.75rem;color:var(--lilac);letter-spacing:.1em;opacity:.7; }
+    .doa-trans { margin-top:1.2rem;font-size:.95rem;color:var(--rose-pale);font-style:italic;line-height:1.85;opacity:.85; }
+
+    /* ══════════ PROGRESS STAGES ══════════ */
+    .prog-sec { position:relative;z-index:2;padding:5rem 2rem; }
+    .prog-inner { max-width:700px;margin:0 auto;text-align:center; }
+    .stages { display:flex;flex-direction:column;gap:1.1rem;text-align:left;margin-top:2rem; }
+    .stage {
+      display:flex;align-items:center;gap:1.2rem;
+      background:rgba(232,160,180,.06);border:1px solid rgba(232,160,180,.15);
+      border-radius:16px;padding:1.1rem 1.4rem;cursor:pointer;
+      transition:all .35s;position:relative;overflow:hidden;
+    }
+    .stage::before {
+      content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:linear-gradient(180deg,var(--rose),var(--lilac));
+      transform:scaleY(0);transform-origin:bottom;transition:transform .4s;border-radius:2px 0 0 2px;
+    }
+    .stage:hover::before,.stage.done::before{transform:scaleY(1);}
+    .stage.done{background:rgba(232,160,180,.1);border-color:rgba(232,160,180,.35);}
+    .stage-ic{font-size:1.7rem;flex-shrink:0;transition:transform .3s;}
+    .stage:hover .stage-ic{transform:rotate(12deg) scale(1.2);}
+    .stage-label{font-weight:600;color:var(--rose);font-size:.97rem;}
+    .stage-desc{font-size:.82rem;color:rgba(253,246,240,.6);margin-top:.2rem;}
+    .stage-ck{font-size:1.2rem;opacity:0;transition:opacity .3s,transform .3s;transform:scale(.5);margin-left:auto;}
+    .stage.done .stage-ck{opacity:1;transform:scale(1);}
+
+    /* ══════════ BUTTONS ══════════ */
+    .btn-row { display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem; }
+    .btn {
+      position:relative;overflow:hidden;
+      padding:.8rem 2rem;border-radius:50px;
+      font-family:'DM Sans',sans-serif;font-size:.97rem;font-weight:600;
+      cursor:pointer;border:none;
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+      letter-spacing:.03em;
+    }
+    .btn:hover{transform:translateY(-4px) scale(1.04);}
+    .btn:active{transform:scale(.97);}
+    .btn-rose {
+      background:linear-gradient(135deg,var(--rose-deep),var(--rose),#f5b8cd,var(--rose-deep));
+      color:var(--ink);background-size:200%;
+      box-shadow:0 6px 22px rgba(201,123,154,.4);
+      animation:btnGlow 4s linear infinite;
+    }
+    @keyframes btnGlow{0%{background-position:0%}100%{background-position:200%}}
+    .btn-ghost {
+      background:transparent;color:var(--rose);
+      border:1.5px solid rgba(232,160,180,.35);
+    }
+    .btn-ghost:hover{border-color:var(--rose);box-shadow:0 4px 18px rgba(232,160,180,.2);}
+
+    /* ══════════ ORNAMENT DIVIDER ══════════ */
+    .orn { position:relative;z-index:2;text-align:center;padding:1rem 0;color:rgba(232,160,180,.3);font-size:1.2rem;letter-spacing:.6rem; }
+
+    /* ══════════ CLOSING ══════════ */
+    .closing {
+      position:relative;z-index:2;
+      padding:7rem 2rem 5rem;text-align:center;
+      background:linear-gradient(180deg,transparent,rgba(26,13,22,.85),var(--bg-dark));
+    }
+    .closing-inner { max-width:750px;margin:0 auto; }
+    .closing-badge {
+      display:inline-block;
+      background:linear-gradient(135deg,rgba(232,160,180,.12),rgba(196,168,212,.08));
+      border:1px solid rgba(232,160,180,.35);border-radius:50px;
+      padding:.4rem 1.4rem;font-size:.78rem;color:var(--rose);letter-spacing:.15em;
+      margin-bottom:2rem;
+      animation:pulseBorder 2.5s ease infinite;
+    }
+    @keyframes pulseBorder{0%,100%{box-shadow:0 0 0 0 rgba(232,160,180,0)}50%{box-shadow:0 0 0 8px rgba(232,160,180,.1)}}
+    .closing-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,5.5vw,4rem);font-weight:600;
+      color:var(--rose);line-height:1.2;margin-bottom:1.8rem;
+    }
+    .closing-jawa {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.2rem,2.8vw,1.85rem);
+      color:var(--cream);line-height:2.1;margin-bottom:1rem;
+    }
+    .closing-jawa em { color:var(--rose);font-style:italic; }
+    .closing-trans { font-size:.9rem;color:rgba(253,246,240,.55);font-style:italic;margin-bottom:2.5rem;line-height:1.8; }
+    .star-pulse { font-size:2.5rem;display:inline-block;animation:starSpin 4s ease-in-out infinite; }
+    @keyframes starSpin{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.3) rotate(15deg)}}
+
+    /* ══════════ TOAST ══════════ */
+    .toast {
+      position:fixed;bottom:2rem;left:50%;
+      transform:translateX(-50%) translateY(100px);
+      background:linear-gradient(135deg,rgba(42,16,32,.95),rgba(60,20,45,.95));
+      border:1px solid rgba(232,160,180,.35);color:var(--rose-pale);
+      padding:.85rem 2rem;border-radius:50px;font-size:.9rem;font-weight:500;
+      z-index:999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+      box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;
+    }
+    .toast.show{transform:translateX(-50%) translateY(0);}
+
+    /* ══════════ CONFETTI ══════════ */
+    .conf { position:fixed;pointer-events:none;z-index:998;border-radius:2px;animation:confFall linear forwards; }
+    @keyframes confFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+    /* ══════════ REVEAL ══════════ */
+    .reveal { opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease; }
+    .reveal.in { opacity:1;transform:translateY(0); }
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--bg-dark)}
+    ::-webkit-scrollbar-thumb{background:var(--rose-deep);border-radius:3px}
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curl"></div>
+
+<!-- Aurora -->
+<div class="aurora">
+  <div class="aurora-blob a1"></div>
+  <div class="aurora-blob a2"></div>
+  <div class="aurora-blob a3"></div>
+  <div class="aurora-blob a4"></div>
+</div>
+
+<!-- Petals -->
+<div id="petals"></div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-flourish">🌸</div>
+  <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+  <h1 class="hero-title">Nur Masulah</h1>
+  <p class="hero-sub">✦ Pejuang Skripsi 2026 ✦</p>
+  <p class="hero-role">Pejabat Masbara</p>
+  <div class="scroll-hint"><span>Gulir ke bawah</span><span class="scroll-arrow">↓</span></div>
+</section>
+
+<!-- ══ AYAT ══ -->
+<div class="ayat-wrap reveal">
+  <p class="ayat-arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+  <p class="ayat-trans">"Maka sesungguhnya bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan."</p>
+  <p class="ayat-src">— QS. Al-Insyirah: 5–6</p>
+</div>
+
+<!-- ══ CARDS ══ -->
+<div class="sec">
+  <h2 class="sec-title reveal">🌿 Pesan untuk Perjalananmu</h2>
+  <div class="cards-grid" id="cardsGrid">
+
+    <div class="card" data-d="0">
+      <span class="card-icon">📖</span>
+      <div class="card-title">Ilmu adalah Ibadah</div>
+      <div class="card-body">Setiap bab yang kamu tulis, setiap referensi yang kamu telaah — semua itu adalah ladang pahala. Allah mencintai orang yang berilmu dan bersungguh-sungguh.</div>
+      <div class="card-arabic">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+      <div class="card-body" style="margin-top:.5rem;font-size:.8rem;opacity:.7">"Menuntut ilmu adalah kewajiban bagi setiap Muslim." — HR. Ibnu Majah</div>
+    </div>
+
+    <div class="card" data-d="120">
+      <span class="card-icon">🌸</span>
+      <div class="card-title">Dirimu Lebih Kuat dari Rasa Lelahmu</div>
+      <div class="card-body">Revisi demi revisi bukan bukti kelemahanmu — itu adalah bukti bahwa kamu tidak menyerah. Perempuan yang sabar dan istiqomah adalah perempuan yang luar biasa.</div>
+    </div>
+
+    <div class="card" data-d="240">
+      <span class="card-icon">🌟</span>
+      <div class="card-title">Setiap Usaha Dicatat</div>
+      <div class="card-body">Tidak ada satu kata pun yang kamu tulis dengan sungguh-sungguh yang luput dari pandangan Allah. Setiap effort-mu adalah investasi akhirat.</div>
+      <div class="card-arabic">وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</div>
+      <div class="card-body" style="margin-top:.5rem;font-size:.8rem;opacity:.7">"Dan manusia hanya mendapatkan apa yang ia usahakan." — QS. An-Najm: 39</div>
+    </div>
+
+    <div class="card" data-d="360">
+      <span class="card-icon">🤲</span>
+      <div class="card-title">Doa adalah Kekuatanmu</div>
+      <div class="card-body">Saat pikiran buntu, berwudhulah. Saat semangat redup, sholat dua rakaat.
